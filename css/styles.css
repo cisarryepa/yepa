@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000; /* Fondo negro obligatorio */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* El lienzo 3D de fondo */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0; /* Empieza oculto */
+    transition: opacity 2s ease; /* Para que aparezca suavemente en 2 segundos */
+}
+
+/* Asegura que el contenedor de la interfaz sea el que mande al inicio */
+#ui-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    background-color: #000; /* Pantalla negra de inicio */
+    transition: opacity 1s ease;
+}
+
+h1 {
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 0 20px #ffea00;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: transparent;
+    color: #ffea00;
+    border: 2px solid #ffea00;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ffea00;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffea00;
+    color: black;
+}
+
+/* Estilo de los mensajes al hacer clic */
+.mensaje-clic {
+    position: absolute;
+    color: #fffde0;
+    font-weight: bold;
+    font-family: 'Dancing Script', cursive; 
+    
+    /* --- AQUÍ ESTÁ EL CAMBIO --- */
+    font-size: 2.5rem; /* Prueba con 2.5rem, si los quieres MÁS grandes usa 3rem */
+    /* -------------------------- */
+    
+    /* También aumentamos un poco el resplandor para que se note el tamaño */
+    text-shadow: 0 0 10px #ffea00, 0 0 20px #ffea00, 0 0 30px #ffea00; 
+    
+    pointer-events: none; 
+    user-select: none;
+    z-index: 9999; 
+    white-space: nowrap;
+    transform: translate(-50%, 0);
+    animation: flotarYDesvanecer 2.5s forwards ease-out; /* Un poco más lenta para que se lea mejor */
+}
+
+@keyframes flotarYDesvanecer {
+    0% { transform: translate(-50%, 0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(-50%, -150px); opacity: 0; }
+}
